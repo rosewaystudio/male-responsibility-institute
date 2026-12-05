@@ -21,24 +21,23 @@ export const yearsOfService = new Date().getFullYear() - Number(site.founded);
 
 // Links: "#" means the destination isn't decided yet. Paste full URLs when you have them.
 export const book = {
-  title: "No Reason Why You Can't Win",
-  titleLead: "No Reason Why ",
-  titleEm: "You Can't Win",
-  subtitle: "7 Steps to Promote the Success of African American Males", // VERIFY: cover says "Young African American Males"
+  title: "7 Steps to Promote the Success of Young African American Males", // VERIFY: confirm this replaces "No Reason Why You Can't Win"
+  titleLead: "7 Steps to Promote the Success of ",
+  titleEm: "Young African American Males",
+  subtitle: "Winner of the 2016 White House Community Service Award", // VERIFY: exact award name, as printed on the cover
   author: "Odis Bellinger, MA, LLPC",
-  cover: "/images/book-no-reason-why-you-cant-win.png", // VERIFY: 212px wide; ask for a high-res cover
+  cover: "/images/book-7-steps.png",
   paperback: {
-    price: "$6.99", // VERIFY
-    orderDirectHref: "#", // PLACEHOLDER: payment link (Stripe, Square, Shopify…)
+    price: "$15",
+    orderDirectHref: "#", // PLACEHOLDER: payment link, once a sales channel is chosen
     amazonHref: "#", // PLACEHOLDER: Amazon paperback listing
   },
   kindle: {
-    price: "Free", // VERIFY: Amazon doesn't let authors set $0 permanently
+    price: "$15", // VERIFY: Kindle earns 35% royalty above $9.99
     href: "#", // PLACEHOLDER: Amazon Kindle listing
   },
 };
 
-// Second book: every field is a placeholder. Set `cover` to an image path once you have it.
 export const book2: {
   titleLead: string;
   titleEm: string;
@@ -49,13 +48,14 @@ export const book2: {
   tag: string;
   cover?: string;
 } = {
-  titleLead: "Book Title ",
-  titleEm: "Placeholder",
-  subtitle: "Subtitle placeholder",
-  description: "One- or two-line description of the second book goes here.",
-  price: "$0.00",
-  href: "#",
-  tag: "Placeholder",
+  titleLead: "100 Effective Strategies for Single Mothers Raising ",
+  titleEm: "Black Boys",
+  subtitle: "Forewords by Dr. Truman Hudson Jr. and Ms. Sheila Clay",
+  description: "One- or two-line description of the book goes here.", // PLACEHOLDER
+  price: "$15",
+  href: "#", // PLACEHOLDER: buy link, once a sales channel is chosen
+  tag: "",
+  cover: "/images/book-100-strategies.png",
 };
 
 // Speaker reel. Paste an embed URL (YouTube: https://www.youtube-nocookie.com/embed/VIDEO_ID,

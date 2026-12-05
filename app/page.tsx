@@ -70,8 +70,8 @@ export default function Home() {
                 className="hero-book"
                 src={book.cover}
                 alt={`${book.title} book cover`}
-                width={212}
-                height={327}
+                width={900}
+                height={1259}
               />
             </div>
           </div>
@@ -93,12 +93,9 @@ export default function Home() {
             <div className="path">
               <span className="path-k">02 · The Books</span>
               <p className="path-title">
-                <em>{book.title}</em>
+                Two books by Odis, <em>{book.paperback.price} each.</em>
               </p>
-              <p>
-                Seven steps to promote the success of African American males. Paperback {book.paperback.price}.{" "}
-                {book.kindle.price} on Kindle.
-              </p>
+              <p>For young men, and for the parents, mentors, and educators raising them.</p>
               <a className="link" href="#book">
                 Get your copy <span aria-hidden="true">→</span>
               </a>
@@ -235,8 +232,8 @@ export default function Home() {
                 className="book-cover"
                 src={book.cover}
                 alt={`${book.title}, by ${book.author}`}
-                width={212}
-                height={327}
+                width={900}
+                height={1259}
               />
               <p className="book-meta">By {book.author}</p>
             </div>
@@ -283,7 +280,7 @@ export default function Home() {
 
           <div className="wrap">
             <div className="book2">
-              <div className="book2-cover">
+              <div className={`book2-cover${book2.cover ? " has-cover" : ""}`}>
                 {book2.cover ? (
                   <Image src={book2.cover} alt={`${book2.titleLead}${book2.titleEm} book cover`} fill sizes="160px" />
                 ) : (
@@ -304,7 +301,7 @@ export default function Home() {
                     <span>Buy the Book</span>
                     <span className="arr" aria-hidden="true">→</span>
                   </SmartLink>
-                  <span className="ev-tag book2-tag">{book2.tag}</span>
+                  {book2.tag && <span className="ev-tag book2-tag">{book2.tag}</span>}
                 </div>
               </div>
             </div>
@@ -315,9 +312,9 @@ export default function Home() {
         <section className="block bundle" id="bundle">
           <div className="wrap bundle-grid">
             <div className="bundle-visual">
-              <Image src={book.cover} alt="" width={212} height={327} />
-              <Image src={book.cover} alt={book.title} width={212} height={327} />
-              <Image src={book.cover} alt="" width={212} height={327} />
+              <Image src={book2.cover ?? book.cover} alt="" width={900} height={1254} />
+              <Image src={book.cover} alt={book.title} width={900} height={1259} />
+              <Image src={book2.cover ?? book.cover} alt="" width={900} height={1254} />
             </div>
             <div>
               <span className="eyebrow">Book + Talk</span>
