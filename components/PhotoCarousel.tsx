@@ -13,7 +13,8 @@ export default function PhotoCarousel() {
     if (!el) return;
     const slide = el.querySelector("li");
     const step = slide ? slide.getBoundingClientRect().width + 16 : el.clientWidth;
-    el.scrollBy({ left: direction * step, behavior: "smooth" });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollBy({ left: direction * step, behavior: reduce ? "auto" : "smooth" });
   };
 
   return (

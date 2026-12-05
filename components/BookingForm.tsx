@@ -95,6 +95,10 @@ export default function BookingForm() {
       <p className={`form-status${state.status === "error" ? " is-error" : ""}`} role="status" aria-live="polite">
         {state.message}
       </p>
+      <p className="form-privacy">
+        We use this only to reply to you. Please leave out students&apos; names and personal details.{" "}
+        <a href="/privacy">Privacy Policy</a>
+      </p>
     </form>
   );
 }

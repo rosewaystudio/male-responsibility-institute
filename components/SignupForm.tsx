@@ -26,6 +26,9 @@ export default function SignupForm() {
       <p id="signup-status" className={`form-status${state.status === "error" ? " is-error" : ""}`} role="status" aria-live="polite">
         {state.message}
       </p>
+      <p className="form-privacy">
+        Unsubscribe anytime. <a href="/privacy">Privacy Policy</a>
+      </p>
     </div>
   );
 }

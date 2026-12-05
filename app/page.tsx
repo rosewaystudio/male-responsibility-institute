@@ -25,6 +25,10 @@ const navLinks = [
 export default function Home() {
   return (
     <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+
       {/* ============ NAV ============ */}
       <header className="nav">
         <div className="wrap nav-inner">
@@ -47,7 +51,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main>
+      <main id="main" tabIndex={-1}>
         {/* ============ HERO ============ */}
         <section className="hero" id="top">
           <div className="wrap hero-grid">
@@ -340,9 +344,15 @@ export default function Home() {
           </nav>
         </div>
         <div className="wrap">
-          <p className="foot-credit">
-            Website powered by <SmartLink href={site.credit.href}>{site.credit.label}</SmartLink>
-          </p>
+          <div className="foot-credit">
+            <p>
+              Website powered by <SmartLink href={site.credit.href}>{site.credit.label}</SmartLink>
+            </p>
+            <nav className="foot-legal" aria-label="Legal">
+              <a href="/privacy">Privacy Policy</a>
+              <a href="/accessibility">Accessibility</a>
+            </nav>
+          </div>
         </div>
       </footer>
     </>

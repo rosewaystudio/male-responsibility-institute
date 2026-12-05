@@ -15,6 +15,18 @@ export const site = {
   credit: { label: "Roseway Studio", href: "https://rosewaystudio.com" }, // VERIFY URL
 };
 
+// Privacy policy and accessibility statement. Fill in before launch.
+export const legal = {
+  entity: "Male Responsibility Institute", // VERIFY: exact legal business name (e.g. "Male Responsibility Institute, LLC")
+  mailingAddress: "", // PLACEHOLDER: business mailing address, shown on the privacy page once filled in
+  privacyEmail: site.contact.email, // VERIFY: inbox that handles privacy and accessibility requests
+  // PLACEHOLDER: the services that will receive form submissions, once chosen (e.g. "Resend (email delivery)", "Mailchimp (newsletter)")
+  providers: [] as string[],
+  privacyUpdated: "December 5, 2026", // change whenever the privacy policy changes
+  accessibilityUpdated: "December 5, 2026", // change whenever the accessibility statement changes
+  accessibilityReplyDays: 5, // VERIFY: business days to reply to accessibility requests
+};
+
 // Years of service, counted from the founding year so it never goes stale.
 // Updates with each deploy (a redeploy in January rolls it forward).
 export const yearsOfService = new Date().getFullYear() - Number(site.founded);
