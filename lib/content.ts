@@ -19,44 +19,34 @@ export const site = {
 // Updates with each deploy (a redeploy in January rolls it forward).
 export const yearsOfService = new Date().getFullYear() - Number(site.founded);
 
-// Links: "#" means the destination isn't decided yet. Paste full URLs when you have them.
-export const book = {
-  title: "7 Steps to Promote the Success of Young African American Males", // VERIFY: confirm this replaces "No Reason Why You Can't Win"
-  titleLead: "7 Steps to Promote the Success of ",
-  titleEm: "Young African American Males",
-  subtitle: "Winner of the 2016 White House Community Service Award", // VERIFY: exact award name, as printed on the cover
-  author: "Odis Bellinger, MA, LLPC",
-  cover: "/images/book-7-steps.png",
-  paperback: {
-    price: "$15",
-    orderDirectHref: "#", // PLACEHOLDER: payment link, once a sales channel is chosen
-    amazonHref: "#", // PLACEHOLDER: Amazon paperback listing
-  },
-  kindle: {
+// Books. Links: "#" means the destination isn't decided yet. Paste full URLs when you have them.
+export const books = [
+  {
+    title: "7 Steps to Promote the Success of Young African American Males", // VERIFY: confirm this replaces "No Reason Why You Can't Win"
+    titleLead: "7 Steps to Promote the Success of ",
+    titleEm: "Young African American Males",
+    note: "Winner of the 2016 White House Community Service Award", // VERIFY: exact award name, as printed on the cover
+    description:
+      "The message Odis has given in classrooms, gyms, and detention centers, in book form. Written for young men and for the parents, mentors, and educators working alongside them.",
+    cover: "/images/book-7-steps.png",
     price: "$15", // VERIFY: Kindle earns 35% royalty above $9.99
-    href: "#", // PLACEHOLDER: Amazon Kindle listing
+    buyHref: "#", // PLACEHOLDER: payment link, once a sales channel is chosen
+    amazonHref: "#", // PLACEHOLDER: Amazon paperback listing
+    kindleHref: "#", // PLACEHOLDER: Amazon Kindle listing
   },
-};
-
-export const book2: {
-  titleLead: string;
-  titleEm: string;
-  subtitle: string;
-  description: string;
-  price: string;
-  href: string;
-  tag: string;
-  cover?: string;
-} = {
-  titleLead: "100 Effective Strategies for Single Mothers Raising ",
-  titleEm: "Black Boys",
-  subtitle: "Forewords by Dr. Truman Hudson Jr. and Ms. Sheila Clay",
-  description: "One- or two-line description of the book goes here.", // PLACEHOLDER
-  price: "$15",
-  href: "#", // PLACEHOLDER: buy link, once a sales channel is chosen
-  tag: "",
-  cover: "/images/book-100-strategies.png",
-};
+  {
+    title: "100 Effective Strategies for Single Mothers Raising Black Boys",
+    titleLead: "100 Effective Strategies for Single Mothers Raising ",
+    titleEm: "Black Boys",
+    note: "Forewords by Dr. Truman Hudson Jr. and Ms. Sheila Clay",
+    description: "One- or two-line description of the book goes here.", // PLACEHOLDER
+    cover: "/images/book-100-strategies.png",
+    price: "$15",
+    buyHref: "#", // PLACEHOLDER
+    amazonHref: "#", // PLACEHOLDER
+    kindleHref: "#", // PLACEHOLDER
+  },
+];
 
 // VERIFY: confirm each person agreed to be quoted, by name, on a public site.
 export const testimonials = [
@@ -124,13 +114,6 @@ export const getStartedSteps = [
   { title: "Intro call", body: "We talk through your needs, your schedule, and which parts of the program fit." },
   { title: "Proposal", body: "You get a proposal for the school year, with books for participating students built in." },
   { title: "Start in your school", body: "Odis and his team begin working with students on site." },
-];
-
-// Books built into school contracts. The number per school is still to be decided.
-export const bookBundle = [
-  "A set number of Odis's books included in your contract", // VERIFY: how many books per school
-  "Copies delivered to your school",
-  "Books students keep after the program",
 ];
 
 // Odis in the news: PLACEHOLDER until Odis sends articles and segments with links.
