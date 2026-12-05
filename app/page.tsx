@@ -53,7 +53,11 @@ export default function Home() {
           <div className="wrap hero-grid">
             <div>
               <h1>
-                In-school support that helps students <em>get back on track.</em>
+                {/* straight hyphen: Cormorant's own hyphen is slanted */}
+                <span className="nowrap">
+                  In<span className="hy">-</span>school
+                </span>{" "}
+                support that helps students <em>get back on track.</em>
               </h1>
               <p className="lede">
                 The Male Responsibility Institute brings the Positive Redirection Program into schools: quick one-on-one

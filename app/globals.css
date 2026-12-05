@@ -63,7 +63,9 @@ section.block{padding:120px 0;}
 /* hero */
 .hero{padding:56px 0 64px;}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:72px;align-items:center;}
-.hero h1{font-size:clamp(46px,6vw,86px);line-height:1.12;letter-spacing:-.01em;margin:0 0 26px;}
+.hero h1{font-size:clamp(46px,6vw,86px);line-height:1.05;letter-spacing:-.01em;margin:0 0 26px;}
+.hero h1 .nowrap{white-space:nowrap;}
+.hero h1 .hy{font-family:var(--sans);font-weight:300;font-size:.72em;vertical-align:.04em;margin:0 .02em;}
 .hero .lede{margin-bottom:40px;}
 .hero-art{position:relative;padding-bottom:0;}
 .hero-portrait{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;background:transparent;}
