@@ -32,7 +32,7 @@ In `lib/content.ts`, **PLACEHOLDER** marks content waiting on Odis and **VERIFY*
 - [ ] **News.** Articles and segments, with links.
 - [ ] **Genius Report.** Reward details; confirm whether "Taki Tuesdays" can be named publicly.
 - [ ] **Classroom photos.** Signed releases for any recognizable student. Until then, use photos without faces.
-- [ ] **Program and steps wording.** Program descriptions and the four "get started" steps are first drafts.
+- [ ] **Program and steps wording.** Program descriptions and the three "What happens next" steps beside the form are first drafts.
 - [ ] **Books in contracts.** How many books per participating school.
 - [ ] **Book links and sales channel.** Order Direct, Amazon paperback, Kindle (all `#` right now).
 - [ ] **First book's title.** The cover says "7 Steps to Promote the Success of Young African American Males"; confirm it replaces "No Reason Why You Can't Win", and confirm the award name on the cover.
