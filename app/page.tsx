@@ -142,7 +142,7 @@ export default function Home() {
           <div className="wrap">
             <div className="head">
               <h2>
-                Odis and his team, <em>at work with students.</em>
+                Odis and his team, <em>in schools.</em>
               </h2>
             </div>
             <PhotoCarousel />
@@ -270,7 +270,7 @@ export default function Home() {
           <div className="wrap">
             <div className="head">
               <h2>
-                Press and <em>features.</em>
+                Odis <em>in the news.</em>
               </h2>
             </div>
             <ul className="news">
@@ -338,9 +338,8 @@ export default function Home() {
           </span>
           <nav className="foot-links" aria-label="Footer">
             <a href="#program">Program</a>
-            <a href="#get-started">Get Started</a>
+            <a href="#inquire">Get Started</a>
             <a href="#book">Books</a>
-            <a href="#inquire">Contact</a>
           </nav>
         </div>
         <div className="wrap">
