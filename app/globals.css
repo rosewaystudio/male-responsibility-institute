@@ -41,7 +41,6 @@ section.block{padding:120px 0;}
 .nav-links a:hover{color:var(--bronze-text);}
 .nav-ctas{display:flex;gap:10px;}
 .nav-ctas .btn{padding:13px 18px;font-size:11px;gap:10px;}
-@media (max-width:1180px){.nav-ctas .btn-line{display:none;}}
 @media (max-width:1040px){.nav-links{gap:24px;}}
 /* menu button: replaces the section links when they no longer fit */
 .nav-menu{display:none;}

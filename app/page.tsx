@@ -39,7 +39,6 @@ export default function Home() {
             ))}
           </nav>
           <div className="nav-ctas">
-            <a className="btn btn-line" href="#book">Buy a Book</a>
             <a className="btn btn-gold" href="#inquire">
               <span>Get Started</span> <span className="arr" aria-hidden="true">→</span>
             </a>
