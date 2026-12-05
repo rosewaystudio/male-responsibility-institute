@@ -29,7 +29,7 @@ export default function Home() {
       <header className="nav">
         <div className="wrap nav-inner">
           <a href="#top" aria-label={`${site.name}, back to top`}>
-            <Image className="brand-logo" src="/images/mri-logo.png" alt={site.name} width={905} height={595} priority />
+            <Image className="brand-logo" src="/images/mri-logo-light.png" alt={site.name} width={905} height={595} priority />
           </a>
           <nav className="nav-links" aria-label="Sections">
             {navLinks.map((l) => (
@@ -305,7 +305,7 @@ export default function Home() {
         </section>
 
         {/* ============ EMAIL SIGN-UP ============ */}
-        <section className="dark signup" aria-labelledby="signup-heading">
+        <section className="signup" aria-labelledby="signup-heading">
           <div className="wrap signup-grid">
             <div>
               <h2 id="signup-heading">

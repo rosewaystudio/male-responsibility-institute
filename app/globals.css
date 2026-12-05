@@ -32,31 +32,31 @@ section.block{padding:120px 0;}
 .dark .btn-line:hover{background:var(--cream);color:var(--ink);}
 .btn-row{display:flex;gap:14px;flex-wrap:wrap;}
 /* nav */
-.nav{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--rule);}
+.nav{position:sticky;top:0;z-index:40;background:var(--charcoal);border-bottom:1px solid var(--rule-dark);}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:100px;}
 .brand-logo{height:78px;width:auto;}
 @media (max-width:760px){.nav-inner{height:84px;}.brand-logo{height:64px;}}
 .nav-links{display:flex;gap:32px;}
-.nav-links a{font:500 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);}
-.nav-links a:hover{color:var(--bronze-text);}
+.nav-links a{font:500 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(243,237,227,.85);}
+.nav-links a:hover{color:var(--gold);}
 .nav-ctas{display:flex;gap:10px;}
 .nav-ctas .btn{padding:13px 18px;font-size:11px;gap:10px;}
 @media (max-width:1040px){.nav-links{gap:24px;}}
 /* menu button: replaces the section links when they no longer fit */
 .nav-menu{display:none;}
-.nav-toggle{width:48px;height:48px;display:grid;place-items:center;background:none;border:1px solid var(--ink);cursor:pointer;color:var(--ink);}
-.nav-toggle:focus-visible{outline:2px solid var(--bronze);outline-offset:2px;}
+.nav-toggle{width:48px;height:48px;display:grid;place-items:center;background:none;border:1px solid rgba(243,237,227,.5);cursor:pointer;color:var(--cream);}
+.nav-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .burger{position:relative;width:20px;height:14px;}
 .burger i{position:absolute;left:0;width:100%;height:1.5px;background:currentColor;transition:transform .2s,opacity .2s;}
 .burger i:nth-child(1){top:0;}.burger i:nth-child(2){top:6px;}.burger i:nth-child(3){top:12px;}
 .burger.is-open i:nth-child(1){transform:translateY(6px) rotate(45deg);}
 .burger.is-open i:nth-child(2){opacity:0;}
 .burger.is-open i:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
-.nav-panel{position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--rule);box-shadow:0 14px 24px rgba(28,26,23,.08);}
+.nav-panel{position:absolute;left:0;right:0;top:100%;background:var(--charcoal);border-bottom:1px solid var(--rule-dark);box-shadow:0 14px 24px rgba(28,26,23,.25);}
 .nav-panel .wrap{display:flex;flex-direction:column;padding-top:8px;padding-bottom:16px;}
-.nav-panel a{font:500 13px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);padding:18px 0;border-bottom:1px solid var(--rule);}
+.nav-panel a{font:500 13px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(243,237,227,.85);padding:18px 0;border-bottom:1px solid var(--rule-dark);}
 .nav-panel a:last-child{border-bottom:none;}
-.nav-panel a:hover{color:var(--bronze-text);}
+.nav-panel a:hover{color:var(--gold);}
 @media (max-width:900px){.nav-links{display:none;}.nav-menu{display:block;}.nav-inner{gap:12px;}.nav-ctas{margin-left:auto;}.nav-ctas .btn{height:48px;}}
 @media (max-width:400px){.nav-ctas .btn{padding:13px 14px;letter-spacing:.14em;}.nav-ctas .btn .arr{display:none;}}
 @media (max-width:1100px){.hero .btn{gap:18px;padding:18px 20px;}}
@@ -172,13 +172,13 @@ form.inq{border:1px solid var(--rule);background:var(--cream);padding:44px;}
 @media (max-width:1100px){.form-shell{grid-template-columns:1fr;gap:48px;}}
 @media (max-width:640px){form.inq{padding:30px 22px;}.row2{grid-template-columns:1fr;gap:0;}}
 /* signup */
-.signup{padding:80px 0;}
+.signup{padding:80px 0;background:var(--paper);border-top:1px solid var(--rule);}
 .signup-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
 .signup h2{font-size:clamp(30px,3.4vw,44px);line-height:1.1;margin:0;}
-.signup p{margin-top:12px;font-size:15px;color:rgba(243,237,227,.78);}
-.signup form{display:flex;border:1px solid rgba(243,237,227,.35);}
-.signup input{flex:1;min-width:0;background:transparent;border:none;padding:20px 22px;font:500 18px var(--serif);color:var(--cream);outline:none;}
-.signup input::placeholder{color:rgba(243,237,227,.55);font-style:italic;}
+.signup p{margin-top:12px;font-size:15px;color:var(--ink-soft);}
+.signup form{display:flex;border:1px solid var(--ink);background:#fff;}
+.signup input{flex:1;min-width:0;background:transparent;border:none;padding:20px 22px;font:500 18px var(--serif);color:var(--ink);outline:none;}
+.signup input::placeholder{color:var(--muted);font-style:italic;}
 .signup .btn{border:none;}
 @media (max-width:860px){.signup-grid{grid-template-columns:1fr;gap:28px;}}
 /* footer */
@@ -194,9 +194,9 @@ footer{background:var(--ink);color:var(--cream);padding:48px 0;}
 figure,blockquote{margin:0;}
 img{height:auto;} /* next/image adds width/height attributes; keep the design's proportions */
 a:focus-visible,button:focus-visible{outline:2px solid var(--bronze);outline-offset:3px;}
-.dark a:focus-visible,.dark button:focus-visible,footer a:focus-visible{outline-color:var(--gold);}
+.dark a:focus-visible,.dark button:focus-visible,footer a:focus-visible,.nav a:focus-visible{outline-color:var(--gold);}
 .signup input:focus-visible{outline:none;}
-.signup form:focus-within{border-color:var(--gold);}
+.signup form:focus-within{border-color:var(--bronze);}
 /* form states: the design's forms only pretended to submit */
 .hp-field{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;}
 .field-error{margin-top:8px;font-size:13px;color:#8A2E1C;}
@@ -206,8 +206,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bronze);outline-off
 .form-status.is-error{color:#8A2E1C;}
 .submit:disabled,.signup .btn:disabled{opacity:.6;cursor:wait;}
 .submit.is-sent{background:var(--charcoal);}
-.signup .form-status{color:rgba(243,237,227,.8);}
-.signup .form-status.is-error{color:var(--gold);}
+.signup .form-status{color:var(--ink-soft);}
+.signup .form-status.is-error{color:var(--bronze-text);}
 /* Roseway Studio credit */
 .foot-credit{margin-top:32px;padding-top:22px;border-top:1px solid var(--rule-dark);font:400 12px/1.4 var(--sans);color:rgba(243,237,227,.55);}
 .foot-credit a{color:rgba(243,237,227,.75);text-decoration:underline;text-underline-offset:3px;}
