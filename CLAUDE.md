@@ -32,6 +32,7 @@ All copywriting, program details, pricing, links, partners, and news live in [li
 - [components/SignupForm.tsx](components/SignupForm.tsx) — Email newsletter sign-up.
 - [components/SmartLink.tsx](components/SmartLink.tsx) — Opens external URLs in new tabs; anchor links stay in-page.
 - [components/PhotoCarousel.tsx](components/PhotoCarousel.tsx) — Swipeable classroom photo row with arrow buttons (no autoplay); shows placeholders until photos are set.
+- [components/LegalPage.tsx](components/LegalPage.tsx) — Shared shell for [app/privacy](app/privacy/page.tsx) and [app/accessibility](app/accessibility/page.tsx). Their fill-in facts live in `legal` in `lib/content.ts`.
 
 ### Styling
 
