@@ -1,5 +1,6 @@
 import Image from "next/image";
 import BookingForm from "@/components/BookingForm";
+import NavMenu from "@/components/NavMenu";
 import PhotoCarousel from "@/components/PhotoCarousel";
 import SignupForm from "@/components/SignupForm";
 import SmartLink from "@/components/SmartLink";
@@ -14,6 +15,13 @@ import {
   yearsOfService,
 } from "@/lib/content";
 
+const navLinks = [
+  { href: "#program", label: "Program" },
+  { href: "#classroom", label: "In Schools" },
+  { href: "#book", label: "Books" },
+  { href: "#news", label: "News" },
+];
+
 export default function Home() {
   return (
     <>
@@ -24,10 +32,11 @@ export default function Home() {
             <Image className="brand-logo" src="/images/mri-logo.png" alt={site.name} width={905} height={595} priority />
           </a>
           <nav className="nav-links" aria-label="Sections">
-            <a href="#program">Program</a>
-            <a href="#classroom">In Schools</a>
-            <a href="#book">Books</a>
-            <a href="#news">News</a>
+            {navLinks.map((l) => (
+              <a key={l.href} href={l.href}>
+                {l.label}
+              </a>
+            ))}
           </nav>
           <div className="nav-ctas">
             <a className="btn btn-line" href="#book">Buy a Book</a>
@@ -35,6 +44,7 @@ export default function Home() {
               <span>Get Started</span> <span className="arr" aria-hidden="true">→</span>
             </a>
           </div>
+          <NavMenu links={navLinks} />
         </div>
       </header>
 
