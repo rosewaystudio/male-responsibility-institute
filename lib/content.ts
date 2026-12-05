@@ -122,8 +122,7 @@ export const classroomPhotos: { src?: string; alt: string }[] = [
 
 // How a school gets started. Steps are a first draft for Odis to confirm.
 export const getStartedSteps = [
-  { title: "Reach out", body: "Tell us about your school and the students you want to support." },
-  { title: "Intro call", body: "We talk through your needs, and how the program fits your school's schedule." },
+  { title: "Intro call", body: "We talk through your needs and how the program fits your school's schedule." },
   { title: "Proposal", body: "You get a proposal for the school year, with books for participating students built in." },
   { title: "Start in your school", body: "Odis and his team begin working with students on site." },
 ];

@@ -203,26 +203,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ============ HOW TO GET ODIS IN YOUR SCHOOL ============ */}
-        <section className="block alt" id="get-started">
-          <div className="wrap">
-            <div className="head">
-              <h2>
-                How to get Odis <em>in your school.</em>
-              </h2>
-            </div>
-            <ol className="steps">
-              {getStartedSteps.map((step, i) => (
-                <li key={step.title}>
-                  <span className="step-n">{String(i + 1).padStart(2, "0")}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.body}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
         {/* ============ BOOKS ============ */}
         <section className="block" id="book">
           <div className="wrap">
@@ -260,7 +240,7 @@ export default function Home() {
               ))}
             </div>
             <p className="bulk-note">
-              Partner schools can have books built into their contract. <a href="#get-started">See how it works →</a>
+              Partner schools can have books built into their contract. <a href="#inquire">Ask about it →</a>
             </p>
           </div>
         </section>
@@ -299,6 +279,20 @@ export default function Home() {
                 Tell us about your school and the students you want to support. We&apos;ll reply within two business
                 days to set up an intro call.
               </p>
+              <div className="next">
+                <h3 className="next-k">What happens next</h3>
+                <ol>
+                  {getStartedSteps.map((step, i) => (
+                    <li key={step.title}>
+                      <span className="step-n">{String(i + 1).padStart(2, "0")}</span>
+                      <div>
+                        <h4>{step.title}</h4>
+                        <p>{step.body}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
               <div className="contact">
                 <b>Direct</b>
                 <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
