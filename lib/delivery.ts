@@ -10,7 +10,6 @@ export type Inquiry = {
   phone: string;
   grades: string;
   students: string;
-  services: string[];
   start: string;
   message: string;
 };

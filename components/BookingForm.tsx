@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { submitInquiry, type FormState } from "@/app/actions";
-import { roleOptions, serviceOptions, startOptions } from "@/lib/content";
+import { roleOptions, startOptions } from "@/lib/content";
 
 const initialState: FormState = { status: "idle" };
 
@@ -71,18 +71,6 @@ export default function BookingForm() {
           <input id="students" name="students" type="text" inputMode="numeric" placeholder="About how many?" />
         </div>
       </div>
-
-      <fieldset className="svc">
-        <legend>Interested in</legend>
-        <div className="svc-grid">
-          {serviceOptions.map((option) => (
-            <label key={option} className="svc-item">
-              <input type="checkbox" name="services" value={option} />
-              <span>{option}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
 
       <div className="field">
         <label htmlFor="start">When would you like to start?</label>

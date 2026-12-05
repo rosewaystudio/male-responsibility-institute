@@ -1,7 +1,7 @@
 "use server";
 
 import { deliverInquiry, deliverSignup, type Inquiry } from "@/lib/delivery";
-import { serviceOptions, site } from "@/lib/content";
+import { site } from "@/lib/content";
 
 export type FormState = {
   status: "idle" | "success" | "error";
@@ -29,9 +29,6 @@ export async function submitInquiry(_prev: FormState, data: FormData): Promise<F
     phone: field(data, "phone"),
     grades: field(data, "grades"),
     students: field(data, "students"),
-    services: data
-      .getAll("services")
-      .filter((v): v is string => typeof v === "string" && serviceOptions.includes(v)),
     start: field(data, "start"),
     message: field(data, "message"),
   };

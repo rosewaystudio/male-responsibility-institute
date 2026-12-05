@@ -52,7 +52,6 @@ export default function Home() {
         <section className="hero" id="top">
           <div className="wrap hero-grid">
             <div>
-              <span className="eyebrow">Positive Redirection Program</span>
               <h1>
                 In-school support that helps students <em>get back on track.</em>
               </h1>
@@ -109,11 +108,9 @@ export default function Home() {
         <section className="block dark" id="program">
           <div className="wrap">
             <div className="head">
-              <span className="eyebrow">The Program</span>
               <h2>
                 Positive Redirection, <em>in three parts.</em>
               </h2>
-              <p className="lede">Schools can start with one part or bring in all three, depending on what their students need.</p>
             </div>
             <ol className="prog">
               {program.map((part, i) => (
@@ -136,7 +133,6 @@ export default function Home() {
         <section className="block" id="classroom">
           <div className="wrap">
             <div className="head">
-              <span className="eyebrow">In Schools</span>
               <h2>
                 Odis and his team, <em>at work with students.</em>
               </h2>
@@ -161,8 +157,7 @@ export default function Home() {
               </figcaption>
             </figure>
             <div className="mission-copy">
-              <span className="eyebrow">About Odis and MRI</span>
-              <p style={{ marginTop: 24 }}>
+              <p>
                 <span className="mission-name">The Male Responsibility Institute</span> is an educational consulting
                 company built on the work Odis began in Southeast Detroit in {site.founded}, when the city&apos;s
                 institutions were doing little for its boys.
@@ -180,7 +175,6 @@ export default function Home() {
         <section className="block" aria-labelledby="testimonials-heading">
           <div className="wrap">
             <div className="head">
-              <span className="eyebrow">In Their Words</span>
               <h2 id="testimonials-heading">
                 What educators and <em>parents</em> say.
               </h2>
@@ -205,7 +199,6 @@ export default function Home() {
         <section className="block alt" id="get-started">
           <div className="wrap">
             <div className="head">
-              <span className="eyebrow">Partner with MRI</span>
               <h2>
                 How to get Odis <em>in your school.</em>
               </h2>
@@ -226,7 +219,6 @@ export default function Home() {
         <section className="block" id="book">
           <div className="wrap">
             <div className="head">
-              <span className="eyebrow">Books by Odis</span>
               <h2>
                 Two books, <em>{books[0].price} each.</em>
               </h2>
@@ -269,7 +261,6 @@ export default function Home() {
         <section className="block dark" id="news">
           <div className="wrap">
             <div className="head">
-              <span className="eyebrow">Odis in the News</span>
               <h2>
                 Press and <em>features.</em>
               </h2>
@@ -293,7 +284,6 @@ export default function Home() {
         <section className="block booking" id="inquire">
           <div className="wrap form-shell">
             <div>
-              <span className="eyebrow">Get Started</span>
               <h2>
                 Bring the program to <em>your school.</em>
               </h2>
