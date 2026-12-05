@@ -3,14 +3,14 @@
 
 export const site = {
   name: "Male Responsibility Institute",
-  title: "Odis Bellinger — Speaker & Author · Male Responsibility Institute",
+  title: "Male Responsibility Institute · Positive Redirection Program for Schools",
   description:
-    "Book Odis Bellinger, MA, LLPC, for keynotes, workshops, and assemblies, or start with his book, No Reason Why You Can't Win: 7 Steps to Promote the Success of African American Males.",
+    "The Male Responsibility Institute brings the Positive Redirection Program into K–12 schools: one-on-one behavioral intervention, small-group sessions, and the Genius Report incentive program, led by Odis Bellinger, MA, LLPC.",
   founded: "1991",
   contact: {
     email: "booking@maleresponsibility.org", // PLACEHOLDER: domain not purchased yet
     phone: "(313) 555 · 0142", // PLACEHOLDER: 555 is not a real number
-    location: "Detroit, MI · Available nationally",
+    location: "Detroit, MI",
   },
   credit: { label: "Roseway Studio", href: "https://rosewaystudio.com" }, // VERIFY URL
 };
@@ -58,21 +58,6 @@ export const book2: {
   cover: "/images/book-100-strategies.png",
 };
 
-// Speaker reel. Paste an embed URL (YouTube: https://www.youtube-nocookie.com/embed/VIDEO_ID,
-// Vimeo: https://player.vimeo.com/video/VIDEO_ID) and the placeholder becomes a player.
-export const reel = {
-  embedUrl: "", // PLACEHOLDER
-  title: "Speaker Reel",
-  label: "Video placeholder · 2–3 min",
-};
-
-// Upcoming events: all PLACEHOLDER. Remove past events as dates go by.
-export const events = [
-  { month: "Nov", day: "14", name: "Event name", place: "Venue · City, State", tag: "Placeholder" },
-  { month: "Dec", day: "05", name: "Event name", place: "Venue · City, State", tag: "Placeholder" },
-  { month: "Jan", day: "22", name: "Event name", place: "Venue · City, State", tag: "Placeholder" },
-];
-
 // VERIFY: confirm each person agreed to be quoted, by name, on a public site.
 export const testimonials = [
   {
@@ -93,23 +78,71 @@ export const testimonials = [
   },
 ];
 
-export const audiences = [
-  { title: "K–12 Districts", body: "Assemblies, parent nights, and PD days." },
-  { title: "Philanthropy", body: "Convenings for youth-development nonprofits." },
-  { title: "Faith & Community", body: "Churches, men's ministries, and reentry organizations." },
-  { title: "Government & Justice", body: "Juvenile justice centers and public-safety briefings." },
+// The Positive Redirection Program. Wording is a first draft for Odis to confirm.
+export const program = [
+  {
+    name: "Behavioral Intervention",
+    format: ["1:1", "3–5 minutes"],
+    body: "A short classroom pullout to address a behavior concern in the moment, so the student can get back to learning.",
+  },
+  {
+    name: "Small Group Sessions",
+    format: ["6–8 students", "30–60 minutes"],
+    body: "A curriculum-based intervention built around journaling and writing.",
+  },
+  {
+    name: "Genius Report",
+    format: ["Incentive program", "Weekly reward"], // PLACEHOLDER: reward details (Taki Tuesdays) to come from Odis
+    body: "Recognizes academic achievement and rewards students for the progress they make.",
+  },
 ];
 
-export const bundlePerks = [
-  "A paperback copy for every attendee, at bulk pricing",
-  "Book signing after the talk",
-  "Copies shipped to your venue before the event",
+// Current partner schools: PLACEHOLDER. Add `logo` (an image path) only with the school's written OK.
+export const partners: { name: string; logo?: string }[] = [
+  { name: "Partner school" },
+  { name: "Partner school" },
+  { name: "Partner school" },
+  { name: "Partner school" },
+  { name: "Partner school" },
 ];
 
-export const audienceOptions = [
-  "K–12 school / district",
-  "Philanthropy / nonprofit",
-  "Faith / community",
-  "Government / justice",
+// Classroom photos. Drop files in /public/images/classroom and set `src`.
+// Use only photos without recognizable students until signed releases are in hand.
+export const classroomPhotos: { src?: string; alt: string }[] = Array.from({ length: 8 }, () => ({
+  alt: "Odis Bellinger and team working with students", // PLACEHOLDER
+}));
+
+// How a school gets started. Steps are a first draft for Odis to confirm.
+export const getStartedSteps = [
+  { title: "Reach out", body: "Tell us about your school and the students you want to support." },
+  { title: "Intro call", body: "We talk through your needs, your schedule, and which parts of the program fit." },
+  { title: "Proposal", body: "You get a proposal for the school year, with books for participating students built in." },
+  { title: "Start in your school", body: "Odis and his team begin working with students on site." },
+];
+
+// Books built into school contracts. The number per school is still to be decided.
+export const bookBundle = [
+  "A set number of Odis's books included in your contract", // VERIFY: how many books per school
+  "Copies delivered to your school",
+  "Books students keep after the program",
+];
+
+// Odis in the news: PLACEHOLDER until Odis sends articles and segments with links.
+export const news = [
+  { outlet: "Outlet name", headline: "Headline of the article or segment", date: "Month YYYY", href: "#" },
+  { outlet: "Outlet name", headline: "Headline of the article or segment", date: "Month YYYY", href: "#" },
+  { outlet: "Outlet name", headline: "Headline of the article or segment", date: "Month YYYY", href: "#" },
+];
+
+// Inquiry form choices.
+export const roleOptions = [
+  "Principal / assistant principal",
+  "Counselor / social worker",
+  "District administrator",
+  "Teacher",
   "Other",
 ];
+
+export const serviceOptions = ["Behavioral Intervention", "Small Group Sessions", "Genius Report", "Books for students"];
+
+export const startOptions = ["This semester", "Next semester", "Next school year", "Not sure yet"];

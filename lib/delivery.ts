@@ -4,13 +4,14 @@
 
 export type Inquiry = {
   name: string;
+  role: string;
   organization: string;
   email: string;
-  eventDetails: string;
-  audience: string;
-  attendance: string;
-  bundle: boolean;
-  bookCount: string;
+  phone: string;
+  grades: string;
+  students: string;
+  services: string[];
+  start: string;
   message: string;
 };
 
@@ -23,7 +24,7 @@ export async function deliverInquiry(inquiry: Inquiry): Promise<DeliveryResult> 
   //  - Airtable + email:  create a record, then send a notification
   // Return { delivered: false, reason: "failed" } if the provider call throws.
   if (process.env.NODE_ENV === "development") {
-    console.log("[booking inquiry — dev only, not delivered]", inquiry);
+    console.log("[school inquiry — dev only, not delivered]", inquiry);
     return { delivered: true };
   }
   return { delivered: false, reason: "not-configured" };

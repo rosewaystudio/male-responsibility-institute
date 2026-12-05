@@ -1,9 +1,20 @@
 import Image from "next/image";
 import BookingForm from "@/components/BookingForm";
+import PhotoCarousel from "@/components/PhotoCarousel";
 import SignupForm from "@/components/SignupForm";
-import SpeakerReel from "@/components/SpeakerReel";
 import SmartLink from "@/components/SmartLink";
-import { audiences, book, book2, bundlePerks, events, site, testimonials, yearsOfService } from "@/lib/content";
+import {
+  book,
+  book2,
+  bookBundle,
+  getStartedSteps,
+  news,
+  partners,
+  program,
+  site,
+  testimonials,
+  yearsOfService,
+} from "@/lib/content";
 
 const roman = ["i.", "ii.", "iii.", "iv.", "v.", "vi."];
 
@@ -17,15 +28,16 @@ export default function Home() {
             <Image className="brand-logo" src="/images/mri-logo.png" alt={site.name} width={905} height={595} priority />
           </a>
           <nav className="nav-links" aria-label="Sections">
-            <a href="#speaking">Speaking</a>
-            <a href="#reel">Watch</a>
-            <a href="#events">Events</a>
+            <a href="#program">Program</a>
+            <a href="#classroom">In Schools</a>
+            <a href="#get-started">Get Started</a>
             <a href="#book">Books</a>
+            <a href="#news">News</a>
           </nav>
           <div className="nav-ctas">
-            <a className="btn btn-line" href="#book">Buy the Book</a>
+            <a className="btn btn-line" href="#book">Buy a Book</a>
             <a className="btn btn-gold" href="#inquire">
-              <span>Book Odis</span> <span className="arr" aria-hidden="true">→</span>
+              <span>Get Started</span> <span className="arr" aria-hidden="true">→</span>
             </a>
           </div>
         </div>
@@ -36,22 +48,23 @@ export default function Home() {
         <section className="hero" id="top">
           <div className="wrap hero-grid">
             <div>
-              <span className="eyebrow">Speaker · Author · Counselor</span>
+              <span className="eyebrow">Positive Redirection Program</span>
               <h1>
-                Odis Bellinger is here to tell young men <em>they can win.</em>
+                In-school support that helps students <em>get back on track.</em>
               </h1>
               <p className="lede">
-                For {yearsOfService} years, Odis has worked with young men across Detroit and beyond. Book him for your stage, or
-                start with his book on seven steps to promote the success of young African American males.
+                The Male Responsibility Institute brings the Positive Redirection Program into schools: quick one-on-one
+                interventions, small-group sessions, and an incentive program for academic achievement. It&apos;s led by
+                Odis Bellinger, MA, LLPC, who has worked with Detroit&apos;s young people for {yearsOfService} years.
               </p>
               <div className="btn-row">
                 <a className="btn btn-gold" href="#inquire">
-                  <span>Book Odis</span>
+                  <span>Bring Odis to Your School</span>
                   <span className="arr" aria-hidden="true">→</span>
                 </a>
-                <a className="btn btn-line" href="#book">
-                  <span>Buy the Book · {book.paperback.price}</span>
-                  <span className="arr" aria-hidden="true">→</span>
+                <a className="btn btn-line" href="#program">
+                  <span>See the Program</span>
+                  <span className="arr" aria-hidden="true">↓</span>
                 </a>
               </div>
             </div>
@@ -66,45 +79,70 @@ export default function Home() {
                 priority
               />
               <p className="hero-caption">Odis Bellinger · MA, LLPC</p>
-              <Image
-                className="hero-book"
-                src={book.cover}
-                alt={`${book.title} book cover`}
-                width={900}
-                height={1259}
-              />
             </div>
           </div>
         </section>
 
-        {/* ============ TWO PATHS ============ */}
-        <section className="dark" aria-label="Speaking and the book">
-          <div className="wrap paths">
-            <div className="path" id="speaking">
-              <span className="path-k">01 · Speaking</span>
-              <h2 className="path-title">
-                Bring Odis to <em>your stage.</em>
+        {/* ============ CURRENT PARTNERS ============ */}
+        <section className="partners" aria-labelledby="partners-heading">
+          <div className="wrap partners-inner">
+            <h2 id="partners-heading" className="eyebrow">Current partners</h2>
+            <ul className="partner-list">
+              {partners.map((partner, i) => (
+                <li key={i} className={`partner${partner.logo ? " has-logo" : ""}`}>
+                  {partner.logo ? (
+                    <Image src={partner.logo} alt={partner.name} width={240} height={96} />
+                  ) : (
+                    partner.name
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ============ PROGRAM ============ */}
+        <section className="block dark" id="program">
+          <div className="wrap">
+            <div className="head">
+              <span className="eyebrow">The Program</span>
+              <h2>
+                Positive Redirection, <em>in three parts.</em>
               </h2>
-              <p>Keynotes, workshops, and assemblies for schools, corporations, foundations, faith communities, and justice systems.</p>
-              <a className="link" href="#reel">
-                Watch Odis speak <span aria-hidden="true">→</span>
-              </a>
+              <p className="lede">Schools can start with one part or bring in all three, depending on what their students need.</p>
             </div>
-            <div className="path">
-              <span className="path-k">02 · The Books</span>
-              <p className="path-title">
-                Two books by Odis, <em>{book.paperback.price} each.</em>
-              </p>
-              <p>For young men, and for the parents, mentors, and educators raising them.</p>
-              <a className="link" href="#book">
-                Get your copy <span aria-hidden="true">→</span>
-              </a>
+            <ol className="prog">
+              {program.map((part, i) => (
+                <li key={part.name}>
+                  <span className="prog-k">Part {i + 1}</span>
+                  <h3>{part.name}</h3>
+                  <div className="chips">
+                    {part.format.map((f) => (
+                      <span key={f}>{f}</span>
+                    ))}
+                  </div>
+                  <p>{part.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* ============ IN THE CLASSROOM ============ */}
+        <section className="block" id="classroom">
+          <div className="wrap">
+            <div className="head">
+              <span className="eyebrow">In Schools</span>
+              <h2>
+                Odis and his team, <em>at work with students.</em>
+              </h2>
             </div>
+            <PhotoCarousel />
           </div>
         </section>
 
         {/* ============ TESTIMONIALS ============ */}
-        <section className="block" aria-labelledby="testimonials-heading">
+        <section className="block alt" aria-labelledby="testimonials-heading">
           <div className="wrap">
             <div className="head">
               <span className="eyebrow">In Their Words</span>
@@ -128,104 +166,54 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ============ MISSION ============ */}
-        <section className="block mission" id="mission">
-          <div className="wrap mission-grid">
-            <figure>
-              <span className="qmark" aria-hidden="true">“</span>
-              <blockquote>
-                <p className="pull">
-                  Early funeral processions and prisons are not for our Black males. College, trade schools, and
-                  entrepreneurship are.
-                </p>
-              </blockquote>
-              <figcaption className="attr">
-                <b>Odis Bellinger</b>Founder · {site.name}
-              </figcaption>
-            </figure>
-            <div className="mission-copy">
-              <span className="eyebrow">The Mission</span>
-              <p style={{ marginTop: 24 }}>
-                <span className="mission-name">The Male Responsibility Institute</span> is the speaking and publishing
-                home for the work Odis began in Southeast Detroit in {site.founded}, when the city&apos;s institutions
-                were doing little for its boys.
-              </p>
-              <p>
-                It started as an after-school program at a single school. Today it&apos;s a national platform, built on
-                what Odis has said for more than three decades: every boy is someone&apos;s responsibility, and every boy grows up
-                to carry responsibility of his own.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* ============ REEL ============ */}
-        <section className="block dark" id="reel">
+        {/* ============ HOW TO GET ODIS IN YOUR SCHOOL ============ */}
+        <section className="block" id="get-started">
           <div className="wrap">
             <div className="head">
-              <span className="eyebrow">Watch</span>
+              <span className="eyebrow">Partner with MRI</span>
               <h2>
-                See Odis <em>in the room.</em>
+                How to get Odis <em>in your school.</em>
               </h2>
             </div>
-            <SpeakerReel />
-          </div>
-        </section>
-
-        {/* ============ AUDIENCES ============ */}
-        <section className="block" id="audiences">
-          <div className="wrap">
-            <div className="head">
-              <span className="eyebrow">Who Books Odis</span>
-              <h2>
-                Audiences Odis <em>speaks</em> to.
-              </h2>
-            </div>
-            <div className="aud">
-              {audiences.map((aud) => (
-                <div key={aud.title}>
-                  <h3>{aud.title}</h3>
-                  <p>{aud.body}</p>
-                </div>
+            <ol className="steps">
+              {getStartedSteps.map((step, i) => (
+                <li key={step.title}>
+                  <span className="step-n">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </li>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ============ EVENTS ============ */}
-        <section className="block dark" id="events">
-          <div className="wrap">
-            <div className="head">
-              <span className="eyebrow">Upcoming</span>
-              <h2>
-                Where Odis is <em>speaking next.</em>
-              </h2>
-            </div>
-            {events.map((ev, i) => (
-              <div className="ev" key={`${ev.month}-${ev.day}-${i}`}>
-                <div className="ev-date">
-                  <span>{ev.month}</span>
-                  <b>{ev.day}</b>
-                </div>
-                <div>
-                  <h3>{ev.name}</h3>
-                  <p>{ev.place}</p>
-                </div>
-                <span className="ev-tag">{ev.tag}</span>
+            </ol>
+            <div className="bundle-panel">
+              <div className="bundle-visual">
+                <Image src={book2.cover ?? book.cover} alt="" width={900} height={1254} />
+                <Image src={book.cover} alt={book.title} width={900} height={1259} />
+                <Image src={book2.cover ?? book.cover} alt="" width={900} height={1254} />
               </div>
-            ))}
-            <div className="ev-foot">
-              <span>Want Odis at your event?</span>
-              <a className="btn btn-gold" href="#inquire">
-                <span>Request a Date</span>
-                <span className="arr" aria-hidden="true">→</span>
-              </a>
+              <div>
+                <span className="eyebrow">Books included</span>
+                <h3>
+                  Books for your students, <em>built into the contract.</em>
+                </h3>
+                <ul>
+                  {bookBundle.map((item, i) => (
+                    <li key={item}>
+                      <span>{roman[i]}</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <a className="btn btn-gold" href="#inquire">
+                  <span>Request a Proposal</span>
+                  <span className="arr" aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
           </div>
         </section>
 
         {/* ============ THE BOOK ============ */}
-        <section className="block" id="book">
+        <section className="block alt" id="book">
           <div className="wrap book-grid">
             <div>
               <Image
@@ -238,7 +226,7 @@ export default function Home() {
               <p className="book-meta">By {book.author}</p>
             </div>
             <div>
-              <span className="eyebrow">The Book</span>
+              <span className="eyebrow">Books by Odis</span>
               <h2>
                 {book.titleLead}
                 <em>{book.titleEm}</em>
@@ -273,7 +261,7 @@ export default function Home() {
                 </div>
               </div>
               <p className="bulk-note">
-                Ordering for a school, program, or event? <a href="#bundle">See the Book + Talk bundle →</a>
+                Partner schools can have books built into their contract. <a href="#get-started">See how it works →</a>
               </p>
             </div>
           </div>
@@ -308,49 +296,72 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ============ BOOK + TALK BUNDLE ============ */}
-        <section className="block bundle" id="bundle">
-          <div className="wrap bundle-grid">
-            <div className="bundle-visual">
-              <Image src={book2.cover ?? book.cover} alt="" width={900} height={1254} />
-              <Image src={book.cover} alt={book.title} width={900} height={1259} />
-              <Image src={book2.cover ?? book.cover} alt="" width={900} height={1254} />
-            </div>
-            <div>
-              <span className="eyebrow">Book + Talk</span>
+        {/* ============ ODIS IN THE NEWS ============ */}
+        <section className="block dark" id="news">
+          <div className="wrap">
+            <div className="head">
+              <span className="eyebrow">Odis in the News</span>
               <h2>
-                Every attendee leaves with <em>a copy.</em>
+                Press and <em>features.</em>
               </h2>
-              <p className="lede" style={{ marginTop: 20 }}>
-                Add books to any engagement so the message keeps going after the talk ends.
+            </div>
+            <ul className="news">
+              {news.map((item, i) => (
+                <li key={i}>
+                  <span className="news-outlet">{item.outlet}</span>
+                  <h3>{item.headline}</h3>
+                  <span className="news-date">{item.date}</span>
+                  <SmartLink href={item.href}>
+                    Read the story <span aria-hidden="true">→</span>
+                  </SmartLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ============ ABOUT ODIS AND MRI ============ */}
+        <section className="block mission" id="about">
+          <div className="wrap mission-grid">
+            <figure>
+              <span className="qmark" aria-hidden="true">“</span>
+              <blockquote>
+                <p className="pull">
+                  Early funeral processions and prisons are not for our Black males. College, trade schools, and
+                  entrepreneurship are.
+                </p>
+              </blockquote>
+              <figcaption className="attr">
+                <b>Odis Bellinger</b>Founder · {site.name}
+              </figcaption>
+            </figure>
+            <div className="mission-copy">
+              <span className="eyebrow">About Odis and MRI</span>
+              <p style={{ marginTop: 24 }}>
+                <span className="mission-name">The Male Responsibility Institute</span> is an educational consulting
+                company built on the work Odis began in Southeast Detroit in {site.founded}, when the city&apos;s
+                institutions were doing little for its boys.
               </p>
-              <ul>
-                {bundlePerks.map((perk, i) => (
-                  <li key={perk}>
-                    <span>{roman[i]}</span>
-                    {perk}
-                  </li>
-                ))}
-              </ul>
-              <a className="btn btn-gold" href="#inquire">
-                <span>Ask About the Bundle</span>
-                <span className="arr" aria-hidden="true">→</span>
-              </a>
+              <p>
+                It started as an after-school program at a single school. Today MRI works inside schools through the
+                Positive Redirection Program, built on what Odis has said for more than three decades: every boy is
+                someone&apos;s responsibility, and every boy grows up to carry responsibility of his own.
+              </p>
             </div>
           </div>
         </section>
 
-        {/* ============ BOOKING ============ */}
+        {/* ============ INQUIRY ============ */}
         <section className="block booking" id="inquire">
           <div className="wrap form-shell">
             <div>
-              <span className="eyebrow">Booking Inquiries</span>
+              <span className="eyebrow">Get Started</span>
               <h2>
-                Tell us about <em>your event.</em>
+                Bring the program to <em>your school.</em>
               </h2>
               <p className="lede" style={{ marginTop: 22 }}>
-                We&apos;ll reply within two business days with availability, scope, and fees. Fees are scaled to what
-                the host can pay, so schools and community organizations are welcome to ask.
+                Tell us about your school and the students you want to support. We&apos;ll reply within two business
+                days to set up an intro call.
               </p>
               <div className="contact">
                 <b>Direct</b>
@@ -372,7 +383,7 @@ export default function Home() {
               <h2 id="signup-heading">
                 Stay in the <em>loop.</em>
               </h2>
-              <p>New events, book news, and occasional notes from Odis.</p>
+              <p>Program news, new books, and occasional notes from Odis.</p>
             </div>
             <SignupForm />
           </div>
@@ -390,9 +401,9 @@ export default function Home() {
             © {new Date().getFullYear()} {site.name} · Odis Bellinger, MA, LLPC
           </span>
           <nav className="foot-links" aria-label="Footer">
-            <a href="#speaking">Speaking</a>
-            <a href="#book">Book</a>
-            <a href="#events">Events</a>
+            <a href="#program">Program</a>
+            <a href="#get-started">Get Started</a>
+            <a href="#book">Books</a>
             <a href="#inquire">Contact</a>
           </nav>
         </div>

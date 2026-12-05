@@ -14,11 +14,11 @@ There are no automated tests. Type checking (`npm run typecheck`) is the primary
 
 ## Architecture
 
-Single-page marketing site for a speaker/author (Odis). Built with Next.js 16 App Router, React 19, TypeScript, and vanilla CSS (no Tailwind, no CSS-in-JS).
+Single-page marketing site for the Male Responsibility Institute (Odis Bellinger): the Positive Redirection Program for schools, plus his books. Built with Next.js 16 App Router, React 19, TypeScript, and vanilla CSS (no Tailwind, no CSS-in-JS).
 
 ### Content layer
 
-All copywriting, pricing, links, and event data live in [lib/content.ts](lib/content.ts). This is the first place to look when changing any visible text. Items marked `// PLACEHOLDER` or `// VERIFY` are awaiting real data from the client.
+All copywriting, program details, pricing, links, partners, and news live in [lib/content.ts](lib/content.ts). This is the first place to look when changing any visible text. Items marked `// PLACEHOLDER` or `// VERIFY` are awaiting real data from the client.
 
 ### Form layer
 
@@ -28,10 +28,10 @@ All copywriting, pricing, links, and event data live in [lib/content.ts](lib/con
 
 ### Components
 
-- [components/BookingForm.tsx](components/BookingForm.tsx) — Multi-field inquiry form with conditional bundle fields and field-level error messages.
+- [components/BookingForm.tsx](components/BookingForm.tsx) — School inquiry form (role, school, grades, services, start term) with field-level error messages.
 - [components/SignupForm.tsx](components/SignupForm.tsx) — Email newsletter sign-up.
 - [components/SmartLink.tsx](components/SmartLink.tsx) — Opens external URLs in new tabs; anchor links stay in-page.
-- [components/SpeakerReel.tsx](components/SpeakerReel.tsx) — Renders a video embed or a placeholder if no URL is set.
+- [components/PhotoCarousel.tsx](components/PhotoCarousel.tsx) — Swipeable classroom photo row with arrow buttons (no autoplay); shows placeholders until photos are set.
 
 ### Styling
 

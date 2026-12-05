@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { submitInquiry, type FormState } from "@/app/actions";
-import { audienceOptions, book } from "@/lib/content";
+import { roleOptions, serviceOptions, startOptions } from "@/lib/content";
 
 const initialState: FormState = { status: "idle" };
 
@@ -32,62 +32,75 @@ export default function BookingForm() {
           {error("name")}
         </div>
         <div className="field">
-          <label htmlFor="organization">Organization</label>
-          <input id="organization" name="organization" type="text" placeholder="School, company, foundation…"
-            autoComplete="organization" required {...invalid("organization")} />
-          {error("organization")}
+          <label htmlFor="role">Your role</label>
+          <select id="role" name="role" defaultValue="">
+            <option value="" disabled>Choose one…</option>
+            {roleOptions.map((option) => (
+              <option key={option} value={option}>{option}</option>
+            ))}
+          </select>
         </div>
+      </div>
+
+      <div className="field">
+        <label htmlFor="organization">School or district</label>
+        <input id="organization" name="organization" type="text" placeholder="School name, city"
+          autoComplete="organization" required {...invalid("organization")} />
+        {error("organization")}
       </div>
 
       <div className="row2">
         <div className="field">
           <label htmlFor="email">Email</label>
-          <input id="email" name="email" type="email" placeholder="you@org.org" autoComplete="email" required {...invalid("email")} />
+          <input id="email" name="email" type="email" placeholder="you@school.org" autoComplete="email" required {...invalid("email")} />
           {error("email")}
         </div>
         <div className="field">
-          <label htmlFor="eventDetails">Event date &amp; city</label>
-          <input id="eventDetails" name="eventDetails" type="text" placeholder="e.g. Mar 12, 2027 · Chicago" />
+          <label htmlFor="phone">Phone (optional)</label>
+          <input id="phone" name="phone" type="tel" placeholder="(313) 000 · 0000" autoComplete="tel" />
         </div>
       </div>
 
       <div className="row2">
         <div className="field">
-          <label htmlFor="audience">Audience type</label>
-          <select id="audience" name="audience" defaultValue="">
-            <option value="" disabled>Choose one…</option>
-            {audienceOptions.map((option) => (
-              <option key={option} value={option}>{option}</option>
-            ))}
-          </select>
+          <label htmlFor="grades">Grade levels</label>
+          <input id="grades" name="grades" type="text" placeholder="e.g. 6–8" />
         </div>
         <div className="field">
-          <label htmlFor="attendance">Expected attendance</label>
-          <input id="attendance" name="attendance" type="text" inputMode="numeric" placeholder="e.g. 250" />
+          <label htmlFor="students">Students to support</label>
+          <input id="students" name="students" type="text" inputMode="numeric" placeholder="About how many?" />
         </div>
       </div>
 
-      {/* The number-of-books field appears when this is checked (CSS in globals.css). */}
-      <label className="check">
-        <input type="checkbox" name="bundle" />
-        <div>
-          <b>Add the Book + Talk bundle</b>
-          <span>A copy of <em>{book.title}</em> for every attendee.</span>
+      <fieldset className="svc">
+        <legend>Interested in</legend>
+        <div className="svc-grid">
+          {serviceOptions.map((option) => (
+            <label key={option} className="svc-item">
+              <input type="checkbox" name="services" value={option} />
+              <span>{option}</span>
+            </label>
+          ))}
         </div>
-      </label>
-      <div className="field qty">
-        <label htmlFor="bookCount">Number of books</label>
-        <input id="bookCount" name="bookCount" type="number" min={1} placeholder="e.g. 250" {...invalid("bookCount")} />
-        {error("bookCount")}
+      </fieldset>
+
+      <div className="field">
+        <label htmlFor="start">When would you like to start?</label>
+        <select id="start" name="start" defaultValue="">
+          <option value="" disabled>Choose one…</option>
+          {startOptions.map((option) => (
+            <option key={option} value={option}>{option}</option>
+          ))}
+        </select>
       </div>
 
       <div className="field">
-        <label htmlFor="message">Tell us about the engagement</label>
-        <textarea id="message" name="message" rows={3} placeholder="Format, topic of interest, budget range…" />
+        <label htmlFor="message">Anything else we should know?</label>
+        <textarea id="message" name="message" rows={3} placeholder="The challenges you're seeing, schedules, budget…" />
       </div>
 
       <button className={`btn submit${sent ? " is-sent" : ""}`} type="submit" disabled={pending || sent}>
-        <span>{sent ? "Inquiry Received" : pending ? "Sending…" : "Submit Inquiry"}</span>
+        <span>{sent ? "Request Received" : pending ? "Sending…" : "Send Request"}</span>
         <span className="arr" aria-hidden="true">→</span>
       </button>
 

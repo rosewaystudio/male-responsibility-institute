@@ -1,7 +1,7 @@
 "use server";
 
 import { deliverInquiry, deliverSignup, type Inquiry } from "@/lib/delivery";
-import { site } from "@/lib/content";
+import { serviceOptions, site } from "@/lib/content";
 
 export type FormState = {
   status: "idle" | "success" | "error";
@@ -19,39 +19,38 @@ function field(data: FormData, key: string) {
 
 export async function submitInquiry(_prev: FormState, data: FormData): Promise<FormState> {
   // Honeypot: people never see or fill this field; bots usually do.
-  if (field(data, "website")) return { status: "success", message: "Inquiry received." };
+  if (field(data, "website")) return { status: "success", message: "Request received." };
 
   const inquiry: Inquiry = {
     name: field(data, "name"),
+    role: field(data, "role"),
     organization: field(data, "organization"),
     email: field(data, "email"),
-    eventDetails: field(data, "eventDetails"),
-    audience: field(data, "audience"),
-    attendance: field(data, "attendance"),
-    bundle: data.get("bundle") === "on",
-    bookCount: field(data, "bookCount"),
+    phone: field(data, "phone"),
+    grades: field(data, "grades"),
+    students: field(data, "students"),
+    services: data
+      .getAll("services")
+      .filter((v): v is string => typeof v === "string" && serviceOptions.includes(v)),
+    start: field(data, "start"),
     message: field(data, "message"),
   };
 
   const fieldErrors: FormState["fieldErrors"] = {};
   if (!inquiry.name) fieldErrors.name = "Enter your name.";
-  if (!inquiry.organization) fieldErrors.organization = "Enter your organization.";
+  if (!inquiry.organization) fieldErrors.organization = "Enter your school or district.";
   if (!EMAIL_RE.test(inquiry.email)) fieldErrors.email = "Enter a valid email address.";
-  if (inquiry.bundle && inquiry.bookCount && !/^[1-9]\d*$/.test(inquiry.bookCount)) {
-    fieldErrors.bookCount = "Enter a whole number of books.";
-  }
-  if (!inquiry.bundle) inquiry.bookCount = "";
   if (Object.keys(fieldErrors).length > 0) {
     return { status: "error", message: "Check the highlighted fields.", fieldErrors };
   }
 
   const result = await deliverInquiry(inquiry);
   if (result.delivered) {
-    return { status: "success", message: "Inquiry received. Expect a reply within two business days." };
+    return { status: "success", message: "Request received. We'll reply within two business days to set up a call." };
   }
   return {
     status: "error",
-    message: `Online booking isn't accepting requests yet. Email ${site.contact.email} directly.`,
+    message: `Online requests aren't open yet. Email ${site.contact.email} directly.`,
   };
 }
 
