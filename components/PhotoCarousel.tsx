@@ -22,7 +22,7 @@ export default function PhotoCarousel() {
         {classroomPhotos.map((photo, i) => (
           <li key={i} className="carousel-slide" aria-label={`Photo ${i + 1} of ${classroomPhotos.length}`}>
             {photo.src ? (
-              <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 720px) 80vw, 380px" />
+              <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 720px) 75vw, 300px" />
             ) : (
               <span className="carousel-empty">Photo coming soon</span>
             )}

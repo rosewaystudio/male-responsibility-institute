@@ -77,14 +77,14 @@ section.block.alt{background:var(--cream);}
 /* classroom photos */
 .carousel-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;list-style:none;padding-bottom:12px;scrollbar-width:thin;}
 .carousel-track:focus-visible{outline:2px solid var(--bronze);outline-offset:4px;}
-.carousel-slide{flex:0 0 380px;aspect-ratio:4/3;position:relative;scroll-snap-align:start;background:var(--cream);border:1px solid var(--rule);overflow:hidden;display:grid;place-items:center;}
+.carousel-slide{flex:0 0 300px;aspect-ratio:4/5;position:relative;scroll-snap-align:start;background:var(--cream);border:1px solid var(--rule);overflow:hidden;display:grid;place-items:center;}
 .carousel-slide::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(28,26,23,.03) 22px 23px);}
-.carousel-slide img{object-fit:cover;}
+.carousel-slide img{object-fit:cover;object-position:center 30%;z-index:1;}
 .carousel-empty{position:relative;font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);}
 .carousel-controls{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;}
 .carousel-btn{width:48px;height:48px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 20px/1 var(--serif);cursor:pointer;transition:background .2s,color .2s;}
 .carousel-btn:hover{background:var(--ink);color:var(--cream);}
-@media (max-width:720px){.carousel-slide{flex-basis:80%;}}
+@media (max-width:720px){.carousel-slide{flex-basis:75%;}}
 /* how to get odis in your school */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;border-top:1px solid var(--ink);}
 .steps>li{padding:28px 28px 0 0;}

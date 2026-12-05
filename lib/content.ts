@@ -106,11 +106,17 @@ export const partners: { name: string; logo?: string }[] = [
   { name: "Partner school" },
 ];
 
-// Classroom photos. Drop files in /public/images/classroom and set `src`.
-// Use only photos without recognizable students until signed releases are in hand.
-export const classroomPhotos: { src?: string; alt: string }[] = Array.from({ length: 8 }, () => ({
-  alt: "Odis Bellinger and team working with students", // PLACEHOLDER
-}));
+// Classroom photos, in carousel order. Files live in /public/images/classroom.
+// Only photos without recognizable students are used until signed releases are in hand.
+export const classroomPhotos: { src?: string; alt: string }[] = [
+  { src: "/images/classroom/classroom-01.webp", alt: "A presenter speaks to a classroom of students" },
+  { src: "/images/classroom/classroom-02.webp", alt: "Odis Bellinger talks with a small group of students in a meeting room" },
+  { src: "/images/classroom/classroom-03.webp", alt: "Odis Bellinger serves food at a school lunch" },
+  { src: "/images/classroom/classroom-04.webp", alt: "A team member leads a class discussion as students raise their hands" },
+  { src: "/images/classroom/classroom-05.webp", alt: "A presenter talks with high school students in a science classroom" },
+  { src: "/images/classroom/classroom-06.webp", alt: "Odis Bellinger speaks to young students" },
+  { src: "/images/classroom/classroom-07.webp", alt: "A presenter teaches students how to tie a tie" },
+];
 
 // How a school gets started. Steps are a first draft for Odis to confirm.
 export const getStartedSteps = [
