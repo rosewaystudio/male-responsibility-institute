@@ -43,9 +43,6 @@ export default function NavMenu({ links }: { links: Link[] }) {
               {l.label}
             </a>
           ))}
-          <a href="#book" onClick={() => setOpen(false)}>
-            Buy a Book
-          </a>
         </div>
       </nav>
     </div>
